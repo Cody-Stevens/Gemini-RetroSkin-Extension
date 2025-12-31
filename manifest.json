@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Gemini Retro Reskin",
+  "version": "0.1.0",
+  "description": "Monochrome retro UI + QoL tweaks for Gemini web.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://gemini.google.com/*"],
+  "action": {
+    "default_title": "Gemini Retro",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://gemini.google.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["retro.css", "popup.css", "fonts/*"],
+      "matches": ["https://gemini.google.com/*"]
+    }
+  ]
+}

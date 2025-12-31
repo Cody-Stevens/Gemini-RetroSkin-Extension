@@ -1,0 +1,75 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <h1>Gemini Retro</h1>
+  </header>
+
+  <section class="row">
+    <label>
+      <input type="checkbox" id="enabled">
+      Enabled
+    </label>
+  </section>
+
+  <section class="card">
+    <h2>Chat width</h2>
+
+    <label class="field">
+      <span>Width (% of viewport)</span>
+      <input type="range" id="chatWidthPercent" min="45" max="90" step="1">
+      <output id="chatWidthPercentOut"></output>
+    </label>
+
+    <div class="grid2">
+      <label class="field">
+        <span>Min (%)</span>
+        <input type="number" id="chatMinPercent" min="30" max="70" step="5">
+      </label>
+
+      <label class="field">
+        <span>Max (%)</span>
+        <input type="number" id="chatMaxPercent" min="50" max="85" step="5">
+      </label>
+    </div>
+
+    <label class="row">
+      <input type="checkbox" id="aggressiveWidth">
+      Aggressive width mode
+    </label>
+  </section>
+
+  <section class="card">
+    <h2>Look & feel</h2>
+    <label class="row"><input type="checkbox" id="monoFont"> Monospace UI</label>
+    <label class="row"><input type="checkbox" id="compact"> Compact density</label>
+    <label class="row"><input type="checkbox" id="highContrast"> High contrast</label>
+    <label class="row"><input type="checkbox" id="reduceMotion"> Reduce motion</label>
+  </section>
+
+  <section class="card">
+    <h2>CRT</h2>
+    <label class="row"><input type="checkbox" id="crtScanlines"> Scanlines</label>
+    <div class="grid2" style="margin-left: 20px;">
+      <label class="field">
+        <span>Scroll</span>
+        <input type="range" id="scanlineSpeed" min="0" max="10" step="1">
+      </label>
+      <label class="field">
+        <span>Flicker</span>
+        <input type="range" id="flickerStrength" min="0" max="10" step="1">
+      </label>
+    </div>
+    <label class="row"><input type="checkbox" id="crtVignette"> Vignette</label>
+  </section>
+
+  <button class="reset-btn" id="resetBtn">Reset to Defaults</button>
+
+  <script src="popup.js"></script>
+</body>
+</html>

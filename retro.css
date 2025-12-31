@@ -1,0 +1,251 @@
+/* =========================================================
+   Gemini Retro Reskin
+   Enabled only when: html[data-gr-enabled="true"]
+   ========================================================= */
+
+html[data-gr-enabled="true"] {
+  /* Width system - all in viewport percentages */
+  --gr-chat-width: 72vw;
+  --gr-chat-min: 40vw;
+  --gr-chat-max: 90vw;
+
+  --gr-chat-clamped: clamp(var(--gr-chat-min), var(--gr-chat-width), var(--gr-chat-max));
+
+  /* Core grayscale palette */
+  --gr-bg: #0a0a0a;
+  --gr-bg-alt: #0d0d0d;
+  --gr-panel: #121212;
+  --gr-panel-2: #1a1a1a;
+  --gr-text: #c8c8c8;
+  --gr-text-dim: #888888;
+  --gr-border: #333333;
+  --gr-border-soft: #222222;
+  --gr-accent: #aaaaaa;
+
+  /* Typography */
+  --gr-font: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+/* =========================================================
+   GRAYSCALE FILTER
+   ========================================================= */
+html[data-gr-enabled="true"] body {
+  filter: grayscale(100%) !important;
+  -webkit-filter: grayscale(100%) !important;
+}
+
+/* =========================================================
+   Monospace mode - more targeted
+   ========================================================= */
+html[data-gr-enabled="true"][data-gr-mono-font="true"] body {
+  font-family: var(--gr-font) !important;
+}
+
+html[data-gr-enabled="true"][data-gr-mono-font="true"] p,
+html[data-gr-enabled="true"][data-gr-mono-font="true"] span,
+html[data-gr-enabled="true"][data-gr-mono-font="true"] div,
+html[data-gr-enabled="true"][data-gr-mono-font="true"] li,
+html[data-gr-enabled="true"][data-gr-mono-font="true"] a,
+html[data-gr-enabled="true"][data-gr-mono-font="true"] button,
+html[data-gr-enabled="true"][data-gr-mono-font="true"] input,
+html[data-gr-enabled="true"][data-gr-mono-font="true"] textarea,
+html[data-gr-enabled="true"][data-gr-mono-font="true"] h1,
+html[data-gr-enabled="true"][data-gr-mono-font="true"] h2,
+html[data-gr-enabled="true"][data-gr-mono-font="true"] h3,
+html[data-gr-enabled="true"][data-gr-mono-font="true"] h4 {
+  font-family: var(--gr-font) !important;
+  letter-spacing: 0.2px;
+}
+
+/* =========================================================
+   Background overrides - more targeted to avoid layout breaks
+   ========================================================= */
+html[data-gr-enabled="true"] body,
+html[data-gr-enabled="true"] chat-app,
+html[data-gr-enabled="true"] .mat-app-background,
+html[data-gr-enabled="true"] mat-sidenav-container,
+html[data-gr-enabled="true"] mat-sidenav-content,
+html[data-gr-enabled="true"] mat-sidenav {
+  background: var(--gr-bg) !important;
+}
+
+/* =========================================================
+   WIDTH CONTROL - Target the main conversation scroll area
+   ========================================================= */
+
+/* 
+   The key insight: Gemini's main content area uses specific containers.
+   We need to target the actual content wrapper, not break the layout.
+*/
+
+/* Main content column - the scrollable area with responses */
+html[data-gr-enabled="true"] mat-sidenav-content > div > div {
+  max-width: 100% !important;
+}
+
+/* Target conversation turns / response containers */
+html[data-gr-enabled="true"] .conversation-container,
+html[data-gr-enabled="true"] [class*="conversation-container"],
+html[data-gr-enabled="true"] [class*="response-container-content"] {
+  max-width: var(--gr-chat-clamped) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Model response content width */
+html[data-gr-enabled="true"] model-response,
+html[data-gr-enabled="true"] [class*="model-response"],
+html[data-gr-enabled="true"] .response-content,
+html[data-gr-enabled="true"] [class*="markdown"] {
+  max-width: var(--gr-chat-clamped) !important;
+}
+
+/* User query bubbles */
+html[data-gr-enabled="true"] user-query,
+html[data-gr-enabled="true"] [class*="user-query"],
+html[data-gr-enabled="true"] [class*="query-content"] {
+  max-width: var(--gr-chat-clamped) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* The input area at bottom */
+html[data-gr-enabled="true"] .input-area-container,
+html[data-gr-enabled="true"] [class*="input-area-container"],
+html[data-gr-enabled="true"] .text-input-field,
+html[data-gr-enabled="true"] [class*="text-input-field"] {
+  max-width: var(--gr-chat-clamped) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Fix input placeholder text overflow */
+html[data-gr-enabled="true"] [class*="input-area"] [class*="placeholder"],
+html[data-gr-enabled="true"] [class*="text-input"] [class*="placeholder"],
+html[data-gr-enabled="true"] [contenteditable][data-placeholder]::before,
+html[data-gr-enabled="true"] .ql-editor.ql-blank::before,
+html[data-gr-enabled="true"] [class*="input"] [class*="label"],
+html[data-gr-enabled="true"] [class*="prompt-text"] {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  max-width: 100% !important;
+}
+
+/* Ensure input containers don't overflow */
+html[data-gr-enabled="true"] [class*="input-area"],
+html[data-gr-enabled="true"] [class*="text-input"],
+html[data-gr-enabled="true"] rich-textarea {
+  overflow: hidden !important;
+}
+
+/* Aggressive mode - really force the width on more elements */
+html[data-gr-enabled="true"][data-gr-aggressive-width="true"] mat-sidenav-content [class*="content"],
+html[data-gr-enabled="true"][data-gr-aggressive-width="true"] mat-sidenav-content [class*="container"],
+html[data-gr-enabled="true"][data-gr-aggressive-width="true"] mat-sidenav-content [class*="wrapper"] {
+  max-width: var(--gr-chat-clamped) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Try to target based on the structure we can see */
+html[data-gr-enabled="true"][data-gr-aggressive-width="true"] mat-sidenav-content > div > div > div {
+  max-width: var(--gr-chat-clamped) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* =========================================================
+   Input box styling - be careful not to break layout
+   ========================================================= */
+html[data-gr-enabled="true"] rich-textarea,
+html[data-gr-enabled="true"] [class*="ql-editor"],
+html[data-gr-enabled="true"] [class*="text-input"] textarea {
+  color: var(--gr-text) !important;
+  caret-color: var(--gr-accent) !important;
+}
+
+/* =========================================================
+   Sidebar - minimal changes to avoid breaking
+   ========================================================= */
+html[data-gr-enabled="true"] mat-sidenav {
+  background: var(--gr-bg-alt) !important;
+}
+
+/* =========================================================
+   Compact mode
+   ========================================================= */
+html[data-gr-enabled="true"][data-gr-compact="true"] p {
+  margin: 0.4em 0 !important;
+  line-height: 1.4 !important;
+}
+
+/* =========================================================
+   Reduce motion
+   ========================================================= */
+html[data-gr-enabled="true"][data-gr-reduce-motion="true"] * {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* =========================================================
+   High contrast mode
+   ========================================================= */
+html[data-gr-enabled="true"][data-gr-high-contrast="true"] {
+  --gr-bg: #000000;
+  --gr-bg-alt: #000000;
+  --gr-panel: #000000;
+  --gr-panel-2: #0a0a0a;
+  --gr-text: #ffffff;
+  --gr-text-dim: #cccccc;
+  --gr-border: #ffffff;
+  --gr-border-soft: #666666;
+  --gr-accent: #ffffff;
+}
+
+html[data-gr-enabled="true"][data-gr-high-contrast="true"] body {
+  filter: grayscale(100%) contrast(1.2) !important;
+}
+
+/* =========================================================
+   CRT Effects - handled via JavaScript DOM injection
+   CSS pseudo-elements removed as they're unreliable
+   ========================================================= */
+
+/* =========================================================
+   Code blocks
+   ========================================================= */
+html[data-gr-enabled="true"] pre,
+html[data-gr-enabled="true"] code {
+  font-family: var(--gr-font) !important;
+  background: var(--gr-panel-2) !important;
+  border-radius: 6px !important;
+}
+
+html[data-gr-enabled="true"] pre {
+  padding: 12px !important;
+  overflow-x: auto !important;
+  border: 1px solid var(--gr-border-soft) !important;
+}
+
+/* =========================================================
+   Scrollbars
+   ========================================================= */
+html[data-gr-enabled="true"] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+html[data-gr-enabled="true"] ::-webkit-scrollbar-track {
+  background: var(--gr-bg);
+}
+
+html[data-gr-enabled="true"] ::-webkit-scrollbar-thumb {
+  background: var(--gr-border);
+  border-radius: 4px;
+}
+
+html[data-gr-enabled="true"] ::-webkit-scrollbar-thumb:hover {
+  background: var(--gr-text-dim);
+}
